@@ -55,7 +55,7 @@ It is for people who install, edit, or debug skills by hand and want a safe UI i
 
 ## Requirements
 
-- **DeepSeek Harness** `0.2.x` (Desktop or Web). The current verification target is `0.2.2-rc.1` on Desktop.
+- **DeepSeek Harness** `0.3.x` (Desktop or Web). The current verification target is `0.3.0-rc.1` on Desktop.
 - **Node.js** `22.15+` on the 22.x line, or `24+`.
 - **Cordis** `>=4.0.0-rc <5` as a peer dependency, provided by DSH.
 - No additional runtime dependencies.

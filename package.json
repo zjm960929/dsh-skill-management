@@ -1,6 +1,6 @@
 {
   "name": "dsh-skill-management",
-  "version": "0.2.4",
+  "version": "0.2.5",
   "description": "Skill management for DeepSeek Harness — browse, install, edit, enable/disable and uninstall skills per workspace and globally, with portable .tgz export and archive import, folder shortcuts and GitHub update checks. | DeepSeek Harness 技能管理——在左侧栏管理每个工作区与全局安装的技能，支持导入、编辑、启用/停用、卸载，以及 .tgz 导出、归档导入、打开目录和 GitHub 更新检查。",
   "icon": "./icon.svg",
   "license": "MIT",
@@ -59,8 +59,15 @@
     "client": {
       "platform": "web",
       "inject": [
-        "@deepseek-ai/dsh-client-ui-slots"
+        "@deepseek-ai/dsh-client-ui-slots",
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-client-connection"
       ]
+    },
+    "compatibility": {
+      "dshReleases": {
+        "0.3.0-rc.1+": "compatible"
+      }
     }
   },
   "peerDependencies": {

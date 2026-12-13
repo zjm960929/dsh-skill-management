@@ -55,7 +55,7 @@
 
 ## 环境要求
 
-- **DeepSeek Harness** `0.2.x`（Desktop 或 Web）。当前验证目标为 Desktop `0.2.2-rc.1`。
+- **DeepSeek Harness** `0.3.x`（Desktop 或 Web）。当前验证目标为 Desktop `0.3.0-rc.1`。
 - **Node.js** 22.x 系列的 `22.15+`，或 `24+`。
 - **Cordis** `>=4.0.0-rc <5`（peer dependency，由 DSH 提供）。
 - 没有其他运行时依赖。

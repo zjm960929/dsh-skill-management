@@ -68,10 +68,11 @@ test("client bundle registers the sidebar row and main panel", async () => {
   assert.equal(definition.id, "dsh-skill-management");
   const exports = definition.factory(harness.requireMock);
   assert.equal(typeof exports.apply, "function");
-  assert.deepEqual(exports.inject, ["slots", "locale"]);
+  assert.deepEqual(exports.inject, ["slots", "locale", "connection"]);
   assert.equal(exports.PANEL_ID, "skill-management");
 
   exports.apply(harness.ctx);
+  await new Promise((resolve) => setTimeout(resolve, 300));
 
   assert.equal(harness.dictionaries.length, 1);
   assert.equal(harness.dictionaries[0].ns, "skillManagement");
@@ -106,6 +107,52 @@ test("client bundle registers the sidebar row and main panel", async () => {
   assert.equal(glyph.props.width, 18);
 });
 
+test("unscoped page render falls back when slot props are absent", async () => {
+  const harness = installBrowserGlobals();
+  await import("../lib/client.js?case=page-fallback");
+  const exports = harness.loaded().factory(harness.requireMock);
+  const loading = exports.SkillManagementPage({});
+  assert.equal(loading.type, "div");
+});
+
+test("API requests use XMLHttpRequest and preserve error details", async () => {
+  const harness = installBrowserGlobals();
+  await import("../lib/client.js?case=request");
+  const exports = harness.loaded().factory(harness.requireMock);
+  const calls = [];
+  class XhrMock {
+    constructor() { this.status = 0; this.responseText = ""; this.timeout = 0; this.withCredentials = false; this.headers = {}; }
+    open(method, url) { this.method = method; this.url = url; }
+    setRequestHeader(key, value) { this.headers[key] = value; }
+    send(body) {
+      calls.push({ method: this.method, url: this.url, body, withCredentials: this.withCredentials, headers: this.headers });
+      this.status = globalThis.__xhrStatus;
+      this.responseText = globalThis.__xhrBody;
+      this.onload();
+    }
+  }
+  globalThis.XMLHttpRequest = XhrMock;
+  globalThis.__xhrStatus = 200;
+  globalThis.__xhrBody = JSON.stringify({ ok: true, result: { skills: [] } });
+  assert.deepEqual(await exports.request("/state", { query: { scope: "global" } }), { skills: [] });
+  assert.equal(calls[0].method, "GET");
+  assert.equal(calls[0].url, "/skill-management/api/state?scope=global");
+  assert.equal(calls[0].withCredentials, true);
+
+  globalThis.__xhrBody = JSON.stringify({ ok: false, error: "bad request", code: "invalid" });
+  await assert.rejects(exports.request("/install", { method: "POST", body: { name: "x" } }), (error) => {
+    assert.equal(error.message, "bad request");
+    assert.equal(error.code, "invalid");
+    return true;
+  });
+  assert.equal(calls[1].method, "POST");
+  assert.equal(calls[1].headers["content-type"], "application/json");
+  assert.equal(calls[1].body, JSON.stringify({ name: "x" }));
+  delete globalThis.XMLHttpRequest;
+  delete globalThis.__xhrStatus;
+  delete globalThis.__xhrBody;
+});
+
 test("install dialog defaults to the viewed scope and falls back from a missing workspace", async () => {
   const harness = installBrowserGlobals();
   await import("../lib/client.js?case=install-scope");
@@ -124,6 +171,8 @@ test("client bundle exposes the page component and install-scope labels", async 
   await import("../lib/client.js?case=exports");
   const exports = harness.loaded().factory(harness.requireMock);
   assert.equal(typeof exports.SkillManagementPage, "function");
+  const loading = exports.SkillManagementPage({});
+  assert.ok(loading);
   const zh = harness.dictionaries.length === 0
     ? (exports.apply(harness.ctx), harness.dictionaries[0].dict.zh)
     : harness.dictionaries[0].dict.zh;
