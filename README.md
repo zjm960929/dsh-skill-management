@@ -6,7 +6,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-skill-management.svg)](https://www.npmjs.com/package/dsh-skill-management)
 [![license](https://img.shields.io/npm/l/dsh-skill-management.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.15-339933)](https://nodejs.org/)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4F46E5)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.4.x-4F46E5)](https://github.com/deepseek-ai/deepseek-harness)
 
 English | [中文](README.zh.md)
 
@@ -55,7 +55,7 @@ It is for people who install, edit, or debug skills by hand and want a safe UI i
 
 ## Requirements
 
-- **DeepSeek Harness** `0.3.x` (Desktop or Web). The current verification target is `0.3.0-rc.1` on Desktop.
+- **DeepSeek Harness** `0.3.x` and `0.4.x` (Desktop or Web). The current verification target is `0.4.0-rc.1` on Desktop.
 - **Node.js** `22.15+` on the 22.x line, or `24+`.
 - **Cordis** `>=4.0.0-rc <5` as a peer dependency, provided by DSH.
 - No additional runtime dependencies.

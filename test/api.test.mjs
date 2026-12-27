@@ -37,7 +37,7 @@ function makeResponse() {
   };
 }
 
-async function setup(t, {owner = true, openDirectory, checkUpdate} = {}) {
+async function setup(t, {owner = true, openDirectory, checkUpdate, environments = false} = {}) {
   const root = await mkdtemp(join(tmpdir(), "dsh-skill-management-api-"));
   const dshHome = join(root, "home");
   const agentsHome = join(root, "agents");
@@ -72,9 +72,19 @@ async function setup(t, {owner = true, openDirectory, checkUpdate} = {}) {
       ? { peer: { principal: { kind: "owner" } } }
       : { rejection: 403 })
   };
-  const registry = {
-    list: () => [{ id: "w1", title: "Workspace One", path: workspacePath }]
-  };
+  const registry = environments
+    ? {
+        list: () => [{ id: "w1", title: "Workspace One", defaultEnvironmentId: "env-1" }],
+        environments: {
+          mainDirectory: (id) => {
+            if (id !== "env-1") throw new Error("unknown environment");
+            return workspacePath;
+          }
+        }
+      }
+    : {
+        list: () => [{ id: "w1", title: "Workspace One", path: workspacePath }]
+      };
   const ctx = {
     get(name) {
       if (name === "connection") return connection;
@@ -128,6 +138,18 @@ test("GET /state returns global and workspace scopes for an owner", async (t) =>
   assert.equal(typeof payload.result.defaultExportDir, "string");
   assert.equal(typeof payload.result.plugin.version, "string");
   assert.equal(payload.result.plugin.repository, REPOSITORY_URL);
+});
+
+test("GET /state resolves workspace directories through the environment API", async (t) => {
+  const harness = await setup(t, { environments: true });
+  const response = await harness.call("GET", "/state");
+  assert.equal(response.status, 200);
+  const payload = response.json();
+  assert.equal(payload.ok, true);
+  assert.equal(payload.result.workspaces.length, 1);
+  assert.equal(payload.result.workspaces[0].id, "w1");
+  assert.equal(payload.result.workspaces[0].path, harness.workspacePath);
+  assert.ok(payload.result.workspaces[0].roots.some((root) => root.path.startsWith(harness.workspacePath)));
 });
 
 test("GET /update and POST /reveal use the injected host actions", async (t) => {

@@ -6,7 +6,7 @@
 [![npm downloads](https://img.shields.io/npm/dm/dsh-skill-management.svg)](https://www.npmjs.com/package/dsh-skill-management)
 [![license](https://img.shields.io/npm/l/dsh-skill-management.svg)](LICENSE)
 [![Node](https://img.shields.io/badge/node-%3E%3D22.15-339933)](https://nodejs.org/)
-[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.2.x-4F46E5)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness](https://img.shields.io/badge/DeepSeek%20Harness-0.4.x-4F46E5)](https://github.com/deepseek-ai/deepseek-harness)
 
 [English](README.md) | 中文
 
@@ -55,7 +55,7 @@
 
 ## 环境要求
 
-- **DeepSeek Harness** `0.3.x`（Desktop 或 Web）。当前验证目标为 Desktop `0.3.0-rc.1`。
+- **DeepSeek Harness** `0.3.x` 与 `0.4.x`（Desktop 或 Web）。当前验证目标为 Desktop `0.4.0-rc.1`。
 - **Node.js** 22.x 系列的 `22.15+`，或 `24+`。
 - **Cordis** `>=4.0.0-rc <5`（peer dependency，由 DSH 提供）。
 - 没有其他运行时依赖。
